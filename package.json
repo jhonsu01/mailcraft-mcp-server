@@ -1,0 +1,73 @@
+{
+  "name": "mailcraft-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for MailCraft: messages of mailboxes, .eml, .mbox and Outlook .pst files, calendars and contacts, conversion between .mailcraft, .mbox, .eml, .ics and .vcf, and drafts saved as .eml, with MailCraft's own engine, from Claude (Windows, macOS, Linux).",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "mailcraft-mcp-server": "dist/index.js"
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "scripts": {
+    "build": "tsc && node scripts/bundle.mjs",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:e2e": "node scripts/e2e.mjs",
+    "pack:mcpb": "npm run build && npx -y @anthropic-ai/mcpb pack . mailcraft-mcp-server.mcpb",
+    "pack:codex": "npm run build && node scripts/pack-codex.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mailcraft",
+    "email",
+    "mail",
+    "outlook",
+    "eml",
+    "mbox",
+    "pst",
+    "calendar",
+    "contacts",
+    "ics",
+    "vcf",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "author": "Jhon Supelano (https://github.com/jhonsu01)",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jhonsu01/mailcraft-mcp-server.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "os": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.3"
+  },
+  "codex": {
+    "shortDescription": "Read, search and convert mail files and draft replies with your local MailCraft",
+    "category": "Productivity",
+    "brandColor": "#1E5BD8",
+    "defaultPrompt": [
+      "List the unread messages in this .pst file from last week",
+      "Merge these .eml files into one .mbox",
+      "Draft a reply to the latest message from Ana in this mailbox"
+    ]
+  }
+}

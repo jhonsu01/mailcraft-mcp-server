@@ -1,0 +1,117 @@
+{
+  "manifest_version": "0.3",
+  "name": "mailcraft-mcp-server",
+  "version": "1.0.0",
+  "display_name": "MailCraft Bridge",
+  "description": "Read, search and convert mail with the MailCraft app installed on Windows, macOS or Linux: messages of mailboxes, .eml, .mbox and Outlook .pst files, calendars and contacts, conversion between .mailcraft, .mbox, .eml, .ics and .vcf, and drafts saved as .eml. Never sends mail. Not affiliated with MailCraft or UCS Labs.",
+  "long_description": "Work with mail files using the MailCraft you already have installed on Windows, macOS or Linux (tested with 0.16.0 on Windows 11), the open-source, Outlook-class mail, calendar and contacts program.\n\n- **Read** the messages of MailCraft mailboxes and .eml, .mbox and Outlook .pst files: list, search (from:, subject:, has:attachment, dates...), read in full with the SPF / DKIM / DMARC results.\n- **Calendar and contacts**: events between two days, contacts and tasks from mailboxes, .ics and .vcf files.\n- **Convert and merge** mail files into one .mailcraft mailbox or one .mbox, calendars into .ics, contacts into .vcf, a message into .eml.\n- **Draft** new messages and replies with attachments as .eml files to check and send yourself. The connector never sends, deletes or changes accounts, and the mail files you give it are only read (a mailbox is opened from a copy). Message text is passed on marked as untrusted data, so instructions hidden in mail are not followed.\n- **Advanced**: run MailCraft's agent-safe engine commands and open mail in the MailCraft app.\n\nThe connector drives MailCraft's own headless engine (mailcraft-cli), confined to a private temporary folder for each job. Everything runs locally with no network access; originals are only read and files are never overwritten unless you ask. MailCraft is an open-source project by UCS Labs; this connector is not affiliated with or endorsed by them.",
+  "author": {
+    "name": "Jhon Supelano",
+    "url": "https://github.com/jhonsu01"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jhonsu01/mailcraft-mcp-server"
+  },
+  "homepage": "https://github.com/jhonsu01/mailcraft-mcp-server",
+  "support": "https://github.com/jhonsu01/mailcraft-mcp-server/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/bundle.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/bundle.cjs"
+      ],
+      "env": {
+        "MAILCRAFT_DIR": "${user_config.mailcraft_dir}",
+        "MAILCRAFT_CLI": "${user_config.mailcraft_cli}"
+      }
+    }
+  },
+  "user_config": {
+    "mailcraft_dir": {
+      "type": "directory",
+      "title": "MailCraft folder",
+      "description": "Install folder of MailCraft (or MailCraft.app on macOS). Leave empty to auto-detect: C:\\Program Files\\MailCraft, C:\\Program Files\\ArtCraft\\MailCraft, /Applications/MailCraft.app, /usr/bin, /opt/mailcraft or PATH.",
+      "required": false
+    },
+    "mailcraft_cli": {
+      "type": "file",
+      "title": "mailcraft-cli executable (optional)",
+      "description": "Only if mailcraft-cli is somewhere else, e.g. where you unzipped it.",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "tools": [
+    {
+      "name": "list_messages",
+      "description": "List and search the messages of mailboxes and mail files"
+    },
+    {
+      "name": "read_message",
+      "description": "Read a message in full with its sender checks"
+    },
+    {
+      "name": "get_mailbox_info",
+      "description": "Accounts, folders and counts of mail files"
+    },
+    {
+      "name": "list_calendar_and_contacts",
+      "description": "Events, contacts and tasks of mailboxes, .ics and .vcf files"
+    },
+    {
+      "name": "convert_mail",
+      "description": "Convert or merge into .mailcraft, .mbox, .eml, .ics or .vcf"
+    },
+    {
+      "name": "draft_message",
+      "description": "Draft a new message or reply as an .eml file (never sent)"
+    },
+    {
+      "name": "list_mailcraft_catalog",
+      "description": "Engine commands (with what an agent may run) and formats"
+    },
+    {
+      "name": "run_mailcraft_commands",
+      "description": "Run MailCraft's agent-safe engine commands"
+    },
+    {
+      "name": "open_in_mailcraft",
+      "description": "Open mail files in the MailCraft app"
+    },
+    {
+      "name": "get_mailcraft_status",
+      "description": "Check the MailCraft installation, version and commands"
+    }
+  ],
+  "keywords": [
+    "mailcraft",
+    "email",
+    "mail",
+    "outlook",
+    "eml",
+    "mbox",
+    "pst",
+    "calendar",
+    "contacts",
+    "ics",
+    "vcf",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "license": "Apache-2.0",
+  "documentation": "https://github.com/jhonsu01/mailcraft-mcp-server#readme"
+}
