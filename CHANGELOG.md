@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1] - 2026-12-05
+### Fixed
+- `draft_message`: a reply lost the quoted original and the signature (the text replaced the whole body). The text now goes
+  at the top and the quoted original stays below it.
+### Verified
+- MailCraft 0.16.0 on Windows 11 and Debian 12 (Docker): 24/24 end-to-end checks each (new: the reply keeps the quoted
+  original; fails on 1.0.0).
+
 ## [1.0.0] - 2026-12-05
 ### Added
 - First release: 10 tools over MailCraft's headless engine (`mailcraft-cli mcp`) for Windows, macOS and Linux: `list_messages`, `read_message`, `get_mailbox_info`, `list_calendar_and_contacts`, `convert_mail`, `draft_message`, `list_mailcraft_catalog`, `run_mailcraft_commands`, `open_in_mailcraft`, `get_mailcraft_status`.

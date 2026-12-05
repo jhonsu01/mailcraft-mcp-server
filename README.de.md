@@ -153,7 +153,7 @@ claude mcp add mailcraft -- node "$PWD/dist/bundle.cjs"
 ```bash
 npm run build       # TypeScript + Ein-Datei-Bundle (dist/bundle.cjs)
 npm test            # Unit-Tests (Pfadlogik für Windows, macOS und Linux)
-npm run test:e2e    # 23 End-to-End-Prüfungen über echtes MCP-stdio (synthetische Nachrichten, Kalender und Kontakte)
+npm run test:e2e    # 24 End-to-End-Prüfungen über echtes MCP-stdio (synthetische Nachrichten, Kalender und Kontakte)
 npm run pack:mcpb   # mailcraft-mcp-server.mcpb
 npm run pack:codex  # Plugin-Zip für Codex / DeepSeek Harness
 ```

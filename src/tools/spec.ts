@@ -267,7 +267,9 @@ export function registerMailTools(server: McpServer): void {
           const started = args.reply_to_id !== undefined ? await s.cmd(args.reply_all ? 'mail.replyAll' : 'mail.reply', { id: args.reply_to_id }) : await s.cmd('mail.new', {});
           const compose = started?.compose;
           const fields = Object.fromEntries(Object.entries({ to: args.to, cc: args.cc, bcc: args.bcc, subject: args.subject }).filter(([, v]) => v !== undefined));
-          await s.cmd('compose.set', { compose, ...fields, body: args.body });
+          if (Object.keys(fields).length) await s.cmd('compose.set', { compose, ...fields });
+          // typed at the caret (the top): a reply keeps the signature and the quoted original below the text
+          await s.cmd('compose.type', { compose, text: args.body.endsWith('\n') ? args.body : args.body + '\n' });
           for (const a of attachments) await s.cmd('compose.attach', { compose, path: a });
           const saved = await s.cmd('compose.saveDraft', { compose });
           await s.cmd('file.exportMessage', { id: saved?.draft, path: target });

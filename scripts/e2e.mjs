@@ -132,7 +132,8 @@ const dtext = exists(draft.body.outputs?.[0]?.path) ? readFileSync(draft.body.ou
 check(draft.body.sent === false && /presupuesto/i.test(dtext) && /UHJlc3VwdWVzdG8/.test(dtext) && /ana@example\.com/.test(dtext) && /contactos\.vcf/.test(dtext), 'draft_message: .eml with recipient, subject, body and attachment; not sent');
 const reply = await call('draft_message', { input_paths: [box], reply_to_id: id, body: 'Gracias, Ana. Recibido.', name: 'respuesta', output_dir: join(out, 'borradores') });
 const rtext = exists(reply.body.outputs?.[0]?.path) ? readFileSync(reply.body.outputs[0].path, 'utf8') : '';
-check(/Re: Factura de noviembre/i.test(rtext) && /ana@example\.com/.test(rtext), 'reply draft: Re: subject, to the sender');
+check(/Re: Factura de noviembre/i.test(rtext) && /ana@example\.com/.test(rtext) && /Gracias, Ana/.test(rtext), 'reply draft: Re: subject, to the sender');
+check(/Original Message|adjunto la factura/i.test(rtext), 'the reply keeps the quoted original below the text');
 
 // sending is the owner's: refused here
 const send = await call('run_mailcraft_commands', { steps: [{ id: 'mail.new' }, { id: 'compose.set', params: { compose: '$steps[0].compose', to: 'x@example.com', subject: 'x', body: 'x' } }, { id: 'compose.send', params: { compose: '$steps[0].compose' } }] });
