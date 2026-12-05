@@ -153,7 +153,7 @@ claude mcp add mailcraft -- node "$PWD/dist/bundle.cjs"
 ```bash
 npm run build       # TypeScript + 单文件 bundle（dist/bundle.cjs）
 npm test            # 单元测试（Windows、macOS 和 Linux 路径逻辑）
-npm run test:e2e    # 24 项端到端检查，通过真实 MCP stdio 运行（合成的邮件、日历和联系人）
+npm run test:e2e    # 28 项端到端检查，通过真实 MCP stdio 运行（合成的邮件、日历和联系人）
 npm run pack:mcpb   # mailcraft-mcp-server.mcpb
 npm run pack:codex  # Codex / DeepSeek Harness 插件 zip
 ```

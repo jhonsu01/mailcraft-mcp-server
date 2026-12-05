@@ -211,6 +211,7 @@ export function registerMailTools(server: McpServer): void {
           return json({ success: true, inputs: files, outputs: [{ path: target, format: args.format, bytes: size(target) }] });
         }
         const r = await withMail(files, async (s) => {
+          s.overwrite = args.overwrite;
           if (args.format === 'eml') {
             if (args.id === undefined) throw new Error('eml needs the message id (list_messages).');
             return s.cmd('file.exportMessage', { id: args.id, path: target });
@@ -264,6 +265,7 @@ export function registerMailTools(server: McpServer): void {
         if (!dir || !path.isAbsolute(dir)) throw new Error('Give an absolute output_dir or output_path.');
         const target = targetFor(0, 'eml', { stemSource: path.join(dir, args.name), name: args.name, suffix: '', exts: ['eml'], output_dir: dir, output_path: args.output_path, overwrite: args.overwrite });
         const run = async (s: MailCraftSession) => {
+          s.overwrite = args.overwrite;
           const started = args.reply_to_id !== undefined ? await s.cmd(args.reply_all ? 'mail.replyAll' : 'mail.reply', { id: args.reply_to_id }) : await s.cmd('mail.new', {});
           const compose = started?.compose;
           const fields = Object.fromEntries(Object.entries({ to: args.to, cc: args.cc, bcc: args.bcc, subject: args.subject }).filter(([, v]) => v !== undefined));

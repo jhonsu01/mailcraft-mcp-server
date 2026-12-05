@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.2] - 2026-12-05
+### Fixed
+- `run_mailcraft_commands`: an export command aimed at a file that already exists is refused unless `overwrite: true` (files written earlier in the same job can still be written again). Folders are refused as command inputs.
+- `convert_mail` and `draft_message` with `overwrite: true` replace the existing file through the same check.
+- Input files given one by one are checked against the supported types too, not only the files found in a folder.
+### Verified
+- MailCraft 0.16.0 on Windows 11 and Debian 12 (Docker): 28/28 end-to-end checks each; 11 unit tests.
+
 ## [1.0.1] - 2026-12-05
 ### Fixed
 - `draft_message`: a reply lost the quoted original and the signature (the text replaced the whole body). The text now goes
